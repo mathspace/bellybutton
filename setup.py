@@ -16,7 +16,7 @@ setup(
         'lxml>=4.1.1',
     ],
     tests_require=['pytest>=3.1.2', 'future>=0.16.0'],
-    extras_require={'dev': ['pytest==9.0.3', 'future>=0.16.0']},
+    extras_require={'dev': ['pytest==4.6.11; python_version < "3.7"', 'pytest==7.4.4; python_version >= "3.7" and python_version < "3.10"', 'pytest==9.0.3; python_version >= "3.10"', 'future>=0.16.0']},
     entry_points={
         'console_scripts': [
             'bellybutton = bellybutton.cli:main',
