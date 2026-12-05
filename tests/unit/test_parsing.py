@@ -18,11 +18,11 @@ except ImportError:
 @pytest.mark.parametrize('expression,expected_type', (
     ('!xpath //*', XPath),
     ('//*', XPath),
-    pytest.mark.xfail(('//[]', XPath), raises=InvalidNode),
+    pytest.param('//[]', XPath, marks=pytest.mark.xfail(raises=InvalidNode)),
     ('!regex .*', pattern_type),
-    pytest.mark.xfail(('!regex "*"', pattern_type), raises=InvalidNode),
+    pytest.param('!regex "*"', pattern_type, marks=pytest.mark.xfail(raises=InvalidNode)),
     ('!settings {included: [], excluded: [], allow_ignore: yes}', Settings),
-    pytest.mark.xfail(('!settings {}', Settings), raises=InvalidNode)
+    pytest.param('!settings {}', Settings, marks=pytest.mark.xfail(raises=InvalidNode))
 ))
 def test_constructors(expression, expected_type):
     """Ensure custom constructors successfully parse given expressions."""
